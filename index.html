@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+  <title>Weather widget</title>
+  <link rel="stylesheet" href="style.css">
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header class="header">
+      <span class="title">Weather</span>
+
+      <div class="units">
+        <button id="celsiusBtn" class="active" disabled>°C</button>
+        <button id="fahrenheitBtn" disabled>°F</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div id="temperature" class="temperature"></div>
+      <div id="description" class="description"></div>
+    </div>
+  </div>
+  
+
+  <script>
+  const apiKey = "0d8f542dffeb23b3d1a6a300a64ef4fe";
+  const city = "Vinnytsia";
+
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=en`;
+
+  let currentTempC = null;
+
+    function formatWeather(desc) {
+      desc = desc.toLowerCase();
+
+      if(desc.includes("clouds")) return "Today is cloudy ";
+      if(desc.includes("sun")) return "Today is sunny!"
+      if(desc.includes("rain")) return "It's raining outside("
+
+      return desc;
+    }
+
+  async function loadWeather() {
+    try {
+      const response = await fetch(url);   
+      const data = await response.json();  
+
+      currentTempC = data.main.temp;         
+      const desc = data.weather[0].description; 
+
+      document.getElementById("temperature").innerText =
+        `${currentTempC}°`;
+      document.getElementById("description").innerText = formatWeather(desc);
+
+      const sunrise = data.sys.sunrise;
+      const sunset = data.sys.sunset;
+
+      setBackgroundByTime(sunrise, sunset);
+    } catch (err) {
+      document.getElementById("weather").innerText = "Ошибка загрузки";
+      console.error(err);
+    }
+  }
+
+function setBackgroundByTime(sunrise,sunset) {
+  const now = Date.now();
+
+  const sunriseTime = sunrise*1000;
+  const sunsetTime = sunset*1000;
+
+  const content = document.querySelector(".content");
+
+  const oneHour = 60 * 60 * 1000;
+  if (now < sunriseTime || now > sunsetTime) {
+    content.style.backgroundImage = 'url("assets/night.gif")';
+  } else if ((now >= sunriseTime && now <= sunriseTime + oneHour) ||
+    (now >= sunsetTime - oneHour && now <= sunsetTime)) {
+    content.style.backgroundImage = `url("assets/sunrise.gif")`;
+  } else {
+    content.style.backgroundImage = `url("assets/sunnyDay.gif")`;
+  }
+}
+
+  const cBt = document.getElementById("celsiusBtn");
+  const fBt = document.getElementById("fahrenheitBtn");
+
+  cBt.onclick = () => {
+    if (currentTempC !== null) {
+      document.getElementById("temperature").innerText = `${currentTempC}°C`;
+      cBt.classList.add("active");
+      fBt.classList.remove("active");
+    }
+  }
+
+  fBt.onclick = () => {
+    if (currentTempC !== null) {
+      const tempF = (currentTempC * 9/5) + 32;
+      document.getElementById("temperature").innerText = `${tempF.toFixed(1)}°F`;
+      fBt.classList.add("active");
+      cBt.classList.remove("active");
+    }
+  }
+
+  loadWeather().then(() => {
+    cBt.disabled = false;
+    fBt.disabled = false;
+
+    
+  }); // запуск
+</script>
+ </body>
+</html>

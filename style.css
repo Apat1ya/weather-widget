@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  display: flex;
+  height: 100%;
+  background: transparent;  
+}
+
+.card {
+  width: 300px;
+  height: 350px;
+  border: 3px solid rgba(5, 67, 66, 1);
+  border-radius: 20px;
+  display: flex;
+flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+}
+
+.header {
+  height: 50px;
+  width: 100%;
+  background-color: rgba(204, 238, 189, 1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 0 15px;
+  font-family: Ari-W9500;
+  font-size: 24px;
+  color: #043f3e;
+   -webkit-app-region: drag;
+}
+
+.content {
+  flex: 1;
+  background-image: url("assets/sunnyDay.gif");
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.title {
+  font-weight: bold;
+}
+
+.units {
+  margin-left: auto;
+  margin-right: 10px;
+  display: flex;
+  gap: 5px;
+}
+
+.units button {
+  position: relative;
+  width: 33px;
+  height: 32px;
+  border: none;
+  color: rgb(0, 0, 0);
+  border-radius: 100px;
+  border: 2px solid rgba(5, 67, 66, 1);
+  box-shadow: 
+    1px 1px 0 #043f3e;
+  font-size: 16px;
+  font-family: Ari-W9500;
+  -webkit-app-region: no-drag;
+  
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.units button.active {
+  background-color: rgba(250, 255, 180, 1);
+}
+
+.temperature {
+  font-family: Ari-W9500;
+  color: #043f3e;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 75px;
+  text-shadow: 2px 2px 0 #fcfdfd;;
+}
+
+.description {
+  margin: 0px 65px 0px 65px;
+  padding: 9px 14px 8px 14px;
+
+  font-size: 16px;
+  font-family: Ari-W9500;
+  font-weight: bold;
+  text-align: center;
+  color: #043f3e;
+  white-space: nowrap;
+
+  border-radius: 8px;
+  border:2px solid #043f3e;
+  background-color: rgb(255, 255, 255);
+  
+  box-shadow: 2px 2px 0 #043f3e;
+}
